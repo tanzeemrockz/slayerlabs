@@ -1,39 +1,64 @@
-# Slayer Labs Landing Page
+# slayerlabs
 
-## Overview
+Landing page and documentation hub for **slayerlabs** — an indie Hack Club.
 
-This repository hosts the **Slayer Labs Landing Page** website.  A new beginner-friendly, multi‑page guide **"Boba Drops"** has been added to help newcomers learn HTML, CSS, building, and shipping a static site.
+## Tech Stack
 
-- **Guide pages** are located under `docs/boba/` and include:
-  - `index.html` – Introduction to Boba Drops
-  - `html/index.html` – Basic HTML concepts
-  - `css/index.html` – Styling with CSS
-  - `build/index.html` – Building the site
-  - `ship/index.html` – Deploying & shipping
+- **Vite** (multi-page build via `rollupOptions.input` in [`vite.config.js`](vite.config.js))
+- **Tailwind CSS v4** (`@tailwindcss/vite`)
+- Static HTML, CSS (`app.css`), and vanilla JS (`main.js`)
 
-All guide pages use the standard site footer, which now links to **[tanzeem.xyz](https://tanzeem.xyz)**.
-
-## Getting Started
+## Local Development
 
 ```bash
 # Install dependencies
 npm install
 
-# Run a development server
+# Start the dev server
 npm run dev
 
-# Build for production
+# Build for production (outputs to dist/)
 npm run build
+
+# Preview the production build locally
+npm run preview
 ```
 
-The build outputs to the `dist/` directory.
+## Site Pages & Routes
 
-## Contributing
+All multi-page entry points are configured in [`vite.config.js`](vite.config.js):
 
-- Ensure any new pages include the shared footer markup (see `docs/spaces/index.html` for the reference).
-- When updating links, keep the `https://tanzeem.xyz` URL consistent across all HTML files.
-- Follow the existing coding style and use Windows line endings (CRLF).
+| Route | File | Description |
+| :--- | :--- | :--- |
+| `/` | `index.html` | Main landing page |
+| `/brand/` | `brand/index.html` | Brand guidelines & assets |
+| `/posters/` | `posters/index.html` | Club posters |
+| `/coc/` | `coc/index.html` | Code of Conduct |
+| `/docs/` | `docs/index.html` | Documentation hub |
+| `/docs/handbook/` | `docs/handbook/index.html` | Member handbook |
+| `/docs/schedule/` | `docs/schedule/index.html` | Workshop schedule |
+| `/docs/faq/` | `docs/faq/index.html` | Member FAQ |
+| `/docs/github/` | `docs/github/index.html` | GitHub setup guide |
+| `/docs/spaces/` | `docs/spaces/index.html` | Hack Club Spaces guide |
+| `/docs/boba/` | `docs/boba/index.html` | Boba Drops beginner curriculum hub |
+| `/docs/boba/html/` | `docs/boba/html/index.html` | Lesson 1: HTML from Zero |
+| `/docs/boba/css/` | `docs/boba/css/index.html` | Lesson 2: CSS from Zero |
+| `/docs/boba/build/` | `docs/boba/build/index.html` | Lesson 3: Build It Together |
+| `/docs/boba/ship/` | `docs/boba/ship/index.html` | Lesson 4: Ship & Submit |
+| `/docs/parents/` | `docs/parents/index.html` | Info for parents |
+| `/docs/parent-faq/` | `docs/parent-faq/index.html` | Parent FAQ |
+| `/docs/permission-slip/` | `docs/permission-slip/index.html` | Printable permission slip |
+| `/docs/feedback/` | `docs/feedback/index.html` | Feedback page |
+| `/404.html` | `404.html` | Custom 404 page |
 
-## License
+## Adding a New Page
 
-[MIT License](LICENSE)
+1. Create a new `index.html` inside the route directory (e.g. `docs/my-page/index.html`).
+2. Register it under `build.rollupOptions.input` in [`vite.config.js`](vite.config.js) so Vite includes it in `dist/`.
+3. Run `npm run build` to verify the page compiles cleanly.
+
+## Links
+
+- **GitHub:** [tanzeemrockz/slayerlabs](https://github.com/tanzeemrockz/slayerlabs)
+- **Instagram:** [@slayerlabs](https://instagram.com/slayerlabs)
+- **Creator:** [tanzeem.xyz](https://tanzeem.xyz)
