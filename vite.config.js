@@ -17,6 +17,7 @@ export default defineConfig({
         handbook: 'docs/handbook/index.html',
         faq: 'docs/faq/index.html',
         github: 'docs/github/index.html',
+        spaces: 'docs/spaces/index.html',
         schedule: 'docs/schedule/index.html',
         parents: 'docs/parents/index.html',
         parentFaq: 'docs/parent-faq/index.html',
