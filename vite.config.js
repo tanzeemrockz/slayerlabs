@@ -11,7 +11,17 @@ export default defineConfig({
         main: 'index.html',
         notFound: '404.html',
         brand: 'brand/index.html',
-        posters: 'posters/index.html'
+        posters: 'posters/index.html',
+        coc: 'coc/index.html',
+        docs: 'docs/index.html',
+        handbook: 'docs/handbook/index.html',
+        faq: 'docs/faq/index.html',
+        github: 'docs/github/index.html',
+        schedule: 'docs/schedule/index.html',
+        parents: 'docs/parents/index.html',
+        parentFaq: 'docs/parent-faq/index.html',
+        permissionSlip: 'docs/permission-slip/index.html',
+        feedback: 'docs/feedback/index.html'
       },
     },
   },
