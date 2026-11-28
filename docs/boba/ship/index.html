@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Part 4: Ship &amp; Submit &middot; Boba Drops &middot; slayerlabs</title>
+    <link rel="preload" href="/fonts/zarathustra-kerned.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="stylesheet" href="/app.css">
+    <link rel="shortcut icon" href="/slayerlabs-logo.svg" type="text/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#121217] text-white selection:bg-[#ec3750] selection:text-white">
+    <header class="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-6 py-4">
+        <div class="flex items-center gap-3">
+            <a href="https://hackclub.com" target="_blank" class="transition hover:scale-105">
+                <img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club" class="w-24 drop-shadow-md">
+            </a>
+            <a href="/" class="hover:scale-105 transition flex items-center gap-2">
+                <img src="/slayerlabs-logo.svg" alt="slayerlabs" class="w-20 md:w-24 drop-shadow-md">
+            </a>
+        </div>
+        <div class="flex items-center gap-3">
+            <a href="/docs/boba/" class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs transition">&larr; Boba Hub</a>
+            <a href="/docs/" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition">Docs</a>
+        </div>
+    </header>
+
+    <main class="relative pt-36 pb-12 px-6 max-w-4xl mx-auto text-center">
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#ec3750]/20 rounded-full blur-3xl pointer-events-none"></div>
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold tracking-[0.2em] bg-[#ec3750]/15 border border-[#ec3750]/30 text-[#ec3750] uppercase mb-4">
+            Lesson 4 of 4 &bull; ~15 min
+        </span>
+        <h1 class="text-5xl md:text-6xl font-display font-normal tracking-tight">
+            ship &amp; <span class="animate-rainbow">submit</span>
+        </h1>
+        <p class="mt-4 text-white/70 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
+            Your site looks great in the preview — now let's put it on the actual internet so anyone in the world can visit it. And then submit it to get your free boba.
+        </p>
+    </main>
+
+    <article class="pb-20 px-6 max-w-4xl mx-auto space-y-8">
+
+        <!-- What is GitHub -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-4">
+            <h2 class="text-2xl font-display font-normal text-white">Wait — What Is GitHub?</h2>
+            <p class="text-sm text-white/75 leading-relaxed">
+                GitHub is basically Google Drive for code. You upload your files there, and GitHub keeps them safe and organised. But it also has a free feature called <strong>GitHub Pages</strong> that takes your files and turns them into a real live website with a real URL.
+            </p>
+            <p class="text-sm text-white/75 leading-relaxed">
+                That URL looks like: <code class="text-[#33d6a6]">https://yourusername.github.io/your-repo-name/</code>
+            </p>
+            <p class="text-sm text-white/75 leading-relaxed">
+                That's the link you'll submit to Boba Drops. No monthly fee, no credit card, no server to manage. It's completely free, forever.
+            </p>
+            <div class="p-4 rounded-xl bg-[#ec3750]/10 border border-[#ec3750]/25 text-sm text-white/80 leading-relaxed">
+                ⚠️ <strong>Important:</strong> You need a GitHub account for this. If you don't have one, make one first at <a href="https://github.com/signup" target="_blank" class="text-[#33d6a6] hover:underline">github.com/signup</a>. It's free and takes 2 minutes. If your school blocks GitHub, ask a club leader for help.
+            </div>
+        </section>
+
+        <!-- Step 1: Create a repo -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-5">
+            <h2 class="text-2xl font-display font-normal text-white">Step 1 — Create a Repository on GitHub</h2>
+            <p class="text-sm text-white/75 leading-relaxed">A <strong>repository</strong> (or "repo") is just a folder on GitHub where your project lives. Think of it like a folder on your computer, except it's on the internet.</p>
+
+            <ol class="space-y-5 text-sm text-white/75">
+                <li class="flex gap-4">
+                    <span class="text-[#ec3750] font-bold text-base mt-0.5 shrink-0">1.</span>
+                    <div class="space-y-1.5">
+                        <p>Go to <a href="https://github.com/new" target="_blank" class="text-[#33d6a6] hover:underline font-bold">github.com/new</a> (you need to be signed in)</p>
+                        <p class="text-white/55 text-xs">This opens the "Create a new repository" page.</p>
+                    </div>
+                </li>
+                <li class="flex gap-4">
+                    <span class="text-[#ec3750] font-bold text-base mt-0.5 shrink-0">2.</span>
+                    <div class="space-y-1.5">
+                        <p>In the <strong>Repository name</strong> box, type: <code class="text-[#ff8c37]">my-boba-site</code></p>
+                        <p class="text-white/55 text-xs">Keep the name simple, no spaces — use dashes instead. This becomes part of your URL.</p>
+                    </div>
+                </li>
+                <li class="flex gap-4">
+                    <span class="text-[#ec3750] font-bold text-base mt-0.5 shrink-0">3.</span>
+                    <div class="space-y-1.5">
+                        <p>Under the description box, make sure <strong>Public</strong> is selected (not Private)</p>
+                        <p class="text-white/55 text-xs">GitHub Pages only works on Public repos on the free plan. This just means anyone can see your code — which is fine for a boba page!</p>
+                    </div>
+                </li>
+                <li class="flex gap-4">
+                    <span class="text-[#ec3750] font-bold text-base mt-0.5 shrink-0">4.</span>
+                    <div class="space-y-1.5">
+                        <p>Scroll down and click the green <strong>Create repository</strong> button</p>
+                        <p class="text-white/55 text-xs">Your empty repo is now created! You'll land on a page that says "Quick setup".</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Step 2: Upload files -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-5">
+            <h2 class="text-2xl font-display font-normal text-white">Step 2 — Upload Your Files</h2>
+            <p class="text-sm text-white/75 leading-relaxed">Now let's get your <code class="text-[#ff8c37]">index.html</code> and <code class="text-[#5bc0de]">style.css</code> into GitHub.</p>
+
+            <ol class="space-y-5 text-sm text-white/75">
+                <li class="flex gap-4">
+                    <span class="text-[#ec3750] font-bold text-base mt-0.5 shrink-0">1.</span>
+                    <div class="space-y-1.5">
+                        <p>On the Quick Setup page, click <strong>"uploading an existing file"</strong></p>
+                        <p class="text-white/55 text-xs">It's a small link in the middle of the page. This takes you to a drag-and-drop upload screen.</p>
+                    </div>
+                </li>
+                <li class="flex gap-4">
+                    <span class="text-[#ec3750] font-bold text-base mt-0.5 shrink-0">2.</span>
+                    <div class="space-y-2">
+                        <p>Drag your files into the upload area, or click <strong>"choose your files"</strong> to browse</p>
+                        <p class="text-white/55 text-xs">You need to upload both files:</p>
+                        <ul class="space-y-1 text-xs ml-4 text-white/60">
+                            <li>→ <code class="text-[#ff8c37]">index.html</code> (your HTML file)</li>
+                            <li>→ <code class="text-[#5bc0de]">style.css</code> (your CSS file)</li>
+                        </ul>
+                        <div class="p-3 rounded-xl bg-black/30 border border-white/10 text-xs text-white/65 leading-relaxed">
+                            <strong>Using Hack Club Spaces?</strong> Click the three dots next to each file → Download. Then upload them here.
+                        </div>
+                    </div>
+                </li>
+                <li class="flex gap-4">
+                    <span class="text-[#ec3750] font-bold text-base mt-0.5 shrink-0">3.</span>
+                    <div class="space-y-1.5">
+                        <p>Scroll down to <strong>Commit changes</strong> and click the green button</p>
+                        <p class="text-white/55 text-xs">"Commit" just means "save these files to the repo." You'll see your files appear in the repo after a moment.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Step 3: GitHub Pages -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-5">
+            <h2 class="text-2xl font-display font-normal text-white">Step 3 — Turn On GitHub Pages</h2>
+            <p class="text-sm text-white/75 leading-relaxed">Your files are on GitHub, but they're not a website yet. GitHub Pages is the switch that makes them one.</p>
+
+            <ol class="space-y-5 text-sm text-white/75">
+                <li class="flex gap-4">
+                    <span class="text-[#ec3750] font-bold text-base mt-0.5 shrink-0">1.</span>
+                    <div class="space-y-1.5">
+                        <p>In your repo, click the <strong>Settings</strong> tab at the top (gear icon)</p>
+                        <p class="text-white/55 text-xs">It's in the row of tabs: Code, Issues, Pull Requests, Actions, Projects, Wiki, Security, Insights, Settings.</p>
+                    </div>
+                </li>
+                <li class="flex gap-4">
+                    <span class="text-[#ec3750] font-bold text-base mt-0.5 shrink-0">2.</span>
+                    <div class="space-y-1.5">
+                        <p>In the left sidebar, scroll down and click <strong>Pages</strong></p>
+                        <p class="text-white/55 text-xs">It's under the "Code and automation" section in the sidebar.</p>
+                    </div>
+                </li>
+                <li class="flex gap-4">
+                    <span class="text-[#ec3750] font-bold text-base mt-0.5 shrink-0">3.</span>
+                    <div class="space-y-1.5">
+                        <p>Under <strong>Branch</strong>, change the dropdown from <code class="text-white/80">None</code> to <code class="text-[#ff8c37]">main</code></p>
+                        <p class="text-white/55 text-xs">Leave the folder as <code class="text-white/80">/ (root)</code>. This tells GitHub Pages where to find your files.</p>
+                    </div>
+                </li>
+                <li class="flex gap-4">
+                    <span class="text-[#ec3750] font-bold text-base mt-0.5 shrink-0">4.</span>
+                    <div class="space-y-1.5">
+                        <p>Click <strong>Save</strong></p>
+                        <p class="text-white/55 text-xs">GitHub starts building your site. This takes 1–3 minutes.</p>
+                    </div>
+                </li>
+                <li class="flex gap-4">
+                    <span class="text-[#ec3750] font-bold text-base mt-0.5 shrink-0">5.</span>
+                    <div class="space-y-1.5">
+                        <p>Refresh the Pages settings page after 2 minutes</p>
+                        <p class="text-white/55 text-xs">A green banner will appear at the top saying "Your site is live at <code class="text-[#33d6a6]">https://yourusername.github.io/my-boba-site/</code>". Click that link — that's your website!</p>
+                    </div>
+                </li>
+            </ol>
+
+            <div class="p-4 rounded-xl bg-[#33d6a6]/10 border border-[#33d6a6]/25 text-sm text-white/80 leading-relaxed">
+                🎉 If it works — congratulations! You just published a website to the internet. That's genuinely something most people never do. Copy that URL and keep it handy.
+            </div>
+        </section>
+
+        <!-- Step 4: Submit -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-5">
+            <h2 class="text-2xl font-display font-normal text-white">Step 4 — Submit to Boba Drops</h2>
+            <p class="text-sm text-white/75 leading-relaxed">You need two links ready:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div class="p-4 rounded-xl bg-black/30 border border-white/10 space-y-1.5">
+                    <div class="font-bold text-[#33d6a6]">1. Your Live Site URL</div>
+                    <p class="text-xs text-white/65 leading-relaxed">The <code class="text-white/80">github.io</code> link from Step 3. Looks like:<br><code class="text-[#33d6a6]">https://yourusername.github.io/my-boba-site/</code></p>
+                </div>
+                <div class="p-4 rounded-xl bg-black/30 border border-white/10 space-y-1.5">
+                    <div class="font-bold text-[#5bc0de]">2. Your GitHub Repo URL</div>
+                    <p class="text-xs text-white/65 leading-relaxed">The link to your repository on GitHub. Looks like:<br><code class="text-[#5bc0de]">https://github.com/yourusername/my-boba-site</code></p>
+                </div>
+            </div>
+            <p class="text-sm text-white/75 leading-relaxed">Then go to <a href="https://boba.hackclub.com" target="_blank" class="text-[#ec3750] hover:underline font-bold">boba.hackclub.com</a> and fill in the submission form with both links. That's it — you'll hear back about your boba order!</p>
+        </section>
+
+        <!-- Troubleshooting -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-5">
+            <h2 class="text-2xl font-display font-normal text-white">Something Not Working?</h2>
+            <p class="text-sm text-white/75 leading-relaxed">Don't panic. Here are the most common problems and how to fix them:</p>
+
+            <div class="space-y-4">
+                <div class="p-4 rounded-xl bg-black/30 border border-white/10 space-y-2">
+                    <div class="font-bold text-sm text-[#ff8c37]">"404 — Page not found" when I open the site</div>
+                    <p class="text-xs text-white/65 leading-relaxed">This almost always means one of three things:</p>
+                    <ul class="text-xs text-white/60 space-y-1 ml-3">
+                        <li>→ Your file isn't named exactly <code class="text-white/80">index.html</code> (all lowercase, no spaces). Check carefully.</li>
+                        <li>→ GitHub Pages isn't turned on yet, or you haven't waited long enough. Wait 3 minutes and refresh.</li>
+                        <li>→ You're visiting the repo URL (<code class="text-white/80">github.com/...</code>) instead of the site URL (<code class="text-white/80">github.io/...</code>). Make sure you're at the <code class="text-white/80">.io</code> link.</li>
+                    </ul>
+                </div>
+
+                <div class="p-4 rounded-xl bg-black/30 border border-white/10 space-y-2">
+                    <div class="font-bold text-sm text-[#ff8c37]">My CSS isn't loading — the page is just plain black and white</div>
+                    <p class="text-xs text-white/65 leading-relaxed">Check these:</p>
+                    <ul class="text-xs text-white/60 space-y-1 ml-3">
+                        <li>→ Is <code class="text-white/80">style.css</code> uploaded to GitHub? (Check your repo — both files should be there)</li>
+                        <li>→ Is the filename exactly <code class="text-white/80">style.css</code>? No capital letters, no extra spaces.</li>
+                        <li>→ In <code class="text-white/80">index.html</code>, is the link tag written exactly as <code class="text-white/80">&lt;link rel="stylesheet" href="style.css" /&gt;</code> inside the <code class="text-white/80">&lt;head&gt;</code>?</li>
+                    </ul>
+                </div>
+
+                <div class="p-4 rounded-xl bg-black/30 border border-white/10 space-y-2">
+                    <div class="font-bold text-sm text-[#ff8c37]">My image isn't showing up</div>
+                    <p class="text-xs text-white/65 leading-relaxed">If you're linking to an image on another website, that site might block external use. Try:<br>Right-clicking the image on the web → "Open image in new tab" → copy that URL and use it. Or use a <a href="https://imgur.com" target="_blank" class="text-[#5bc0de] hover:underline">free image hosting site</a>.</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-black/30 border border-white/10 space-y-2">
+                    <div class="font-bold text-sm text-[#ff8c37]">I made a change but the site still looks old</div>
+                    <p class="text-xs text-white/65 leading-relaxed">After uploading new files to GitHub, it takes 1–2 minutes to update. Try a hard refresh: <strong>Ctrl+Shift+R</strong> (Windows) or <strong>Cmd+Shift+R</strong> (Mac). This clears the browser's cached version and loads the latest one.</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-black/30 border border-white/10 space-y-2">
+                    <div class="font-bold text-sm text-[#ff8c37]">I see "There isn't a GitHub Pages site here"</div>
+                    <p class="text-xs text-white/65 leading-relaxed">Go back to Settings → Pages and make sure you saved the branch as <code class="text-white/80">main</code>. Sometimes the save doesn't stick — try again. It can also take up to 5 minutes to activate for the first time.</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-black/30 border border-white/10 space-y-2">
+                    <div class="font-bold text-sm text-[#ff8c37]">Still stuck?</div>
+                    <p class="text-xs text-white/65 leading-relaxed">Ask a club leader — that's what we're here for. Show them your GitHub repo URL and what you're seeing, and we'll figure it out together.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Done! -->
+        <section class="p-6 md:p-8 rounded-2xl bg-[#ec3750]/10 border border-[#ec3750]/25 space-y-4 text-center">
+            <div class="text-4xl mb-2">🧋</div>
+            <h2 class="text-2xl font-display font-normal text-[#ec3750]">You Did It!</h2>
+            <p class="text-sm text-white/80 leading-relaxed max-w-lg mx-auto">
+                You went from zero coding experience to a live website on the internet — in one session. That's genuinely impressive. You now know HTML, CSS, and how to publish to the web. Those skills don't go away. Congrats on earning your boba 🎉
+            </p>
+        </section>
+
+        <div class="flex items-center justify-between pt-4">
+            <a href="/docs/boba/build/" class="px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-white transition">&larr; Lesson 3 (Build)</a>
+            <a href="/docs/boba/" class="px-6 py-2.5 rounded-full bg-[#33d6a6] hover:bg-[#28b88d] text-xs font-bold text-[#121217] transition">Back to Boba Hub &rarr;</a>
+        </div>
+    </article>
+
+    <footer class="py-12 border-t border-white/10 text-xs text-white/50">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+            <div class="flex items-center gap-2"><span class="text-white font-bold text-lg animate-rainbow">slayerlabs</span><span class="px-0.5 py-1 text-white/60">an indie Hack Club</span></div>
+            <div class="flex items-center gap-3"><span>made with <img src="/ios-red-heart.png" alt="love" class="w-4 h-4 inline-block mx-0.5 -mt-0.5"> by <a href="https://tanzeem.xyz" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-[#ec3750] transition">tanzeemrockz</a></span><span class="text-white/20">&bull;</span><a href="/docs/" class="hover:text-[#ec3750] transition text-white/70">docs</a></div>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/tanzeemrockz/slayerlabs" target="_blank" rel="noopener noreferrer" class="text-white/60 hover:text-white transition-all duration-200 hover:scale-110" aria-label="GitHub"><svg class="w-5 h-5" fill-rule="evenodd" clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="1.414" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor"><path d="M16 6C21.1 6 23.247 6.576 24.336 7.665C25.425 8.754 26 10.9 26 16C26 21.1 25.425 23.247 24.336 24.336C23.247 25.425 21.1 26 16 26C10.9 26 8.753 25.425 7.664 24.336C6.575 23.247 6 21.1 6 16C6 10.9 6.575 8.753 7.664 7.665C8.753 6.576 10.9 6 16 6ZM28 16C28 6 26 4 16 4C6 4 4 6 4 16C4 26 6 28 16 28C26 28 28 26 28 16Z"/><path d="M13.313 23.948C13.318 24.831 13.328 27.397 13.328 27.647H18.742C18.742 27.532 18.743 27.122 18.745 26.573C18.749 25.464 18.755 23.791 18.755 22.845C18.755 21.858 18.406 21.212 18.014 20.885C20.447 20.624 23 19.729 23 15.664C23 14.509 22.577 13.565 21.877 12.825C21.99 12.557 22.365 11.481 21.769 10.025C21.769 10.025 20.854 9.74 18.769 11.109C17.896 10.874 16.962 10.757 16.035 10.753C15.106 10.757 14.172 10.874 13.301 11.109C11.215 9.74 10.298 10.025 10.298 10.025C9.704 11.481 10.078 12.557 10.191 12.825C9.493 13.565 9.067 14.509 9.067 15.664C9.067 19.719 11.616 20.627 14.041 20.894C13.729 21.158 13.447 21.625 13.348 22.308C12.726 22.579 11.144 23.046 10.17 21.429C10.17 21.429 9.593 20.413 8.497 20.338C8.497 20.338 7.431 20.325 8.422 20.981C8.422 20.981 9.138 21.307 9.635 22.529C9.635 22.529 10.276 24.587 13.313 23.948Z"/></svg></a>
+                <a href="https://instagram.com/slayerlabs" target="_blank" rel="noopener noreferrer" class="text-white/60 hover:text-[#ec3750] transition-all duration-200 hover:scale-110" aria-label="Instagram"><svg class="w-5 h-5" fill-rule="evenodd" clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="1.414" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor"><path d="M16 6c5.1 0 7.247.575 8.336 1.664C25.425 8.753 26 10.9 26 16s-.575 7.247-1.664 8.336C23.247 25.425 21.1 26 16 26s-7.247-.575-8.336-1.664C6.575 23.247 6 21.1 6 16s.575-7.247 1.664-8.336C8.753 6.575 10.9 6 16 6zm0-2c10 0 12 2 12 12s-2 12-12 12S4 26 4 16 6 4 16 4z"/><path d="M16 9.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 1 0 0-12.324zM16 20a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.845-10.405a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

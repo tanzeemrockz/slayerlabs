@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Part 1: HTML from Zero &middot; Boba Drops &middot; slayerlabs</title>
+    <link rel="preload" href="/fonts/zarathustra-kerned.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="stylesheet" href="/app.css">
+    <link rel="shortcut icon" href="/slayerlabs-logo.svg" type="text/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#121217] text-white selection:bg-[#ec3750] selection:text-white">
+    <header class="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-6 py-4">
+        <div class="flex items-center gap-3">
+            <a href="https://hackclub.com" target="_blank" class="transition hover:scale-105">
+                <img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club" class="w-24 drop-shadow-md">
+            </a>
+            <a href="/" class="hover:scale-105 transition flex items-center gap-2">
+                <img src="/slayerlabs-logo.svg" alt="slayerlabs" class="w-20 md:w-24 drop-shadow-md">
+            </a>
+        </div>
+        <div class="flex items-center gap-3">
+            <a href="/docs/boba/" class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs transition">&larr; Boba Hub</a>
+            <a href="/docs/" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition">Docs</a>
+        </div>
+    </header>
+
+    <main class="relative pt-36 pb-12 px-6 max-w-4xl mx-auto text-center">
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#ff8c37]/20 rounded-full blur-3xl pointer-events-none"></div>
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold tracking-[0.2em] bg-[#ff8c37]/15 border border-[#ff8c37]/30 text-[#ff8c37] uppercase mb-4">
+            Lesson 1 of 4 &bull; ~20 min
+        </span>
+        <h1 class="text-5xl md:text-6xl font-display font-normal tracking-tight">
+            html from <span class="animate-rainbow">zero</span>
+        </h1>
+        <p class="mt-4 text-white/70 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
+            HTML is the language that tells your browser what to put on a webpage — the words, pictures, headings, and links. You don't need to know any math or logic. You just wrap words in little labels called <strong>tags</strong>.
+        </p>
+    </main>
+
+    <article class="pb-20 px-6 max-w-4xl mx-auto space-y-8">
+
+        <!-- SECTION 1: What even is HTML? -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-5">
+            <h2 class="text-2xl font-display font-normal text-white">1. What Even Is HTML?</h2>
+            <p class="text-sm text-white/75 leading-relaxed">
+                Imagine you're writing a letter and you want to highlight some words. You might circle them, or underline them, or put a box around them. HTML does the same thing — except instead of drawing circles, you wrap text in <strong>tags</strong>.
+            </p>
+            <p class="text-sm text-white/75 leading-relaxed">
+                A tag is just a word inside angle brackets like <code class="px-1.5 py-0.5 rounded bg-black/40 text-[#ff8c37]">&lt; &gt;</code>. You put one at the start of your text, and one at the end. The end tag has a little <code class="px-1.5 py-0.5 rounded bg-black/40 text-[#ff8c37]">/</code> in it to tell the browser "this is where it stops."
+            </p>
+            <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#ff8c37] overflow-x-auto leading-relaxed"><code>&lt;p&gt;This is my paragraph of text.&lt;/p&gt;
+   ^                             ^
+   |                             |
+ opens here               closes here (note the /)</code></pre>
+            <p class="text-sm text-white/75 leading-relaxed">
+                That's it. That's the whole idea. The browser reads the tag, knows what to do with the text inside, and shows it on screen. The tags themselves don't show up — they're invisible instructions.
+            </p>
+            <div class="p-4 rounded-xl bg-[#ff8c37]/10 border border-[#ff8c37]/25 text-sm text-white/80 leading-relaxed">
+                💡 <strong>Real analogy:</strong> Think of HTML tags like speech bubbles in a comic. The bubble shape says "this is dialogue." The <code class="text-[#ff8c37]">&lt;p&gt;</code> tag says "this is a paragraph." You're just labelling things.
+            </div>
+        </section>
+
+        <!-- SECTION 2: The skeleton -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-5">
+            <h2 class="text-2xl font-display font-normal text-white">2. Every Webpage Has the Same Skeleton</h2>
+            <p class="text-sm text-white/75 leading-relaxed">
+                Every single webpage in the world starts with the exact same 3-line skeleton. You don't need to memorize it — just copy it and fill in the blanks each time.
+            </p>
+            <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#5bc0de] overflow-x-auto leading-relaxed"><code>&lt;!DOCTYPE html&gt;        &lt;!-- tells the browser "this is a webpage" --&gt;
+&lt;html&gt;                 &lt;!-- everything goes inside here --&gt;
+
+  &lt;head&gt;               &lt;!-- the SETTINGS drawer (browser tab title, links to CSS) --&gt;
+    &lt;title&gt;My Website&lt;/title&gt;   &lt;!-- what shows in the browser tab --&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;               &lt;!-- the ACTUAL PAGE that people see --&gt;
+    &lt;h1&gt;Hello World!&lt;/h1&gt;
+  &lt;/body&gt;
+
+&lt;/html&gt;</code></pre>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div class="p-4 rounded-xl bg-black/30 border border-white/10">
+                    <div class="font-bold text-[#5bc0de] mb-2">&lt;head&gt; = Settings Drawer</div>
+                    <p class="text-white/65 leading-relaxed text-xs">Stuff in here is invisible on the page. It's just info <em>for the browser</em> — like the tab title, what language the page is in, and links to your style file (CSS). No one sees this directly.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-black/30 border border-white/10">
+                    <div class="font-bold text-[#ff8c37] mb-2">&lt;body&gt; = The Actual Page</div>
+                    <p class="text-white/65 leading-relaxed text-xs">Everything inside <code class="text-white/80">&lt;body&gt;</code> is what shows up on screen when someone opens your website. Your headings, your pictures, your text — all go in here.</p>
+                </div>
+            </div>
+            <p class="text-sm text-white/75 leading-relaxed">
+                You'll write this skeleton once, and from then on you just keep adding stuff inside <code class="text-[#ff8c37]">&lt;body&gt;</code>.
+            </p>
+        </section>
+
+        <!-- SECTION 3: Tags one by one -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-6">
+            <h2 class="text-2xl font-display font-normal text-white">3. The Tags You'll Actually Use</h2>
+            <p class="text-sm text-white/75 leading-relaxed">Here are the 6 tags that cover basically everything you'll need for your boba site. Let's go through each one with an example.</p>
+
+            <!-- h1-h6 -->
+            <div class="space-y-3">
+                <h3 class="text-base font-bold text-[#ff8c37]">Headings — <code class="font-normal">&lt;h1&gt; to &lt;h6&gt;</code></h3>
+                <p class="text-sm text-white/75 leading-relaxed">These are your titles and subtitles. <code class="text-[#ff8c37]">&lt;h1&gt;</code> is the biggest (like a newspaper headline). <code class="text-[#ff8c37]">&lt;h2&gt;</code> is a bit smaller (like a section title). You'll probably only need h1 and h2.</p>
+                <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#33d6a6] overflow-x-auto leading-relaxed"><code>&lt;h1&gt;My Boba Page&lt;/h1&gt;       &lt;!-- big main title --&gt;
+&lt;h2&gt;My Boba Order&lt;/h2&gt;     &lt;!-- smaller section heading --&gt;
+&lt;h3&gt;Favourite Toppings&lt;/h3&gt; &lt;!-- even smaller --&gt;</code></pre>
+                <p class="text-xs text-white/55 leading-relaxed">What you'd see: a large bold title, then a medium bold title, then a smaller bold title — all stacked on top of each other.</p>
+            </div>
+
+            <!-- p -->
+            <div class="space-y-3">
+                <h3 class="text-base font-bold text-[#ff8c37]">Paragraphs — <code class="font-normal">&lt;p&gt;</code></h3>
+                <p class="text-sm text-white/75 leading-relaxed">Use this for any chunk of normal text — a description, a sentence, whatever. The browser automatically adds a little gap above and below each paragraph.</p>
+                <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#33d6a6] overflow-x-auto leading-relaxed"><code>&lt;p&gt;I built this website from scratch. Zero experience before today!&lt;/p&gt;
+&lt;p&gt;My favourite boba is taro milk tea with extra pearls.&lt;/p&gt;</code></pre>
+                <p class="text-xs text-white/55 leading-relaxed">What you'd see: two separate blocks of text with a gap between them.</p>
+            </div>
+
+            <!-- ul + li -->
+            <div class="space-y-3">
+                <h3 class="text-base font-bold text-[#ff8c37]">Lists — <code class="font-normal">&lt;ul&gt;</code> and <code class="font-normal">&lt;li&gt;</code></h3>
+                <p class="text-sm text-white/75 leading-relaxed"><code class="text-[#ff8c37]">&lt;ul&gt;</code> creates a bullet list (ul = "unordered list"). Each item in the list goes inside <code class="text-[#ff8c37]">&lt;li&gt;</code> (li = "list item"). You nest the <code class="text-[#ff8c37]">&lt;li&gt;</code> tags <em>inside</em> the <code class="text-[#ff8c37]">&lt;ul&gt;</code> tags — meaning the list items go between the opening <code class="text-[#ff8c37]">&lt;ul&gt;</code> and closing <code class="text-[#ff8c37]">&lt;/ul&gt;</code>.</p>
+                <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#33d6a6] overflow-x-auto leading-relaxed"><code>&lt;ul&gt;
+  &lt;li&gt;Brown Sugar Milk Tea&lt;/li&gt;
+  &lt;li&gt;50% Sugar&lt;/li&gt;
+  &lt;li&gt;Less Ice&lt;/li&gt;
+  &lt;li&gt;Extra Pearls 🧋&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                <p class="text-xs text-white/55 leading-relaxed">What you'd see: a list with bullet points (• Brown Sugar Milk Tea, • 50% Sugar, etc.).</p>
+                <p class="text-sm text-white/75 leading-relaxed">Want numbers instead of bullets? Use <code class="text-[#ff8c37]">&lt;ol&gt;</code> (ordered list) instead of <code class="text-[#ff8c37]">&lt;ul&gt;</code>. Everything else stays the same.</p>
+            </div>
+
+            <!-- img -->
+            <div class="space-y-3">
+                <h3 class="text-base font-bold text-[#ff8c37]">Images — <code class="font-normal">&lt;img&gt;</code></h3>
+                <p class="text-sm text-white/75 leading-relaxed">This tag shows a picture. It needs two pieces of info: <code class="text-[#ff8c37]">src</code> (the web address of the image) and <code class="text-[#ff8c37]">alt</code> (a short description for people who can't see it). Notice: this tag has <strong>no closing tag</strong> — it closes itself with a <code class="text-[#ff8c37]">/</code> at the end.</p>
+                <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#33d6a6] overflow-x-auto leading-relaxed"><code>&lt;img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club logo" /&gt;
+        ^                                                       ^
+        |                                                       |
+  the web address of the image                 a text description (shown if image fails to load)</code></pre>
+                <p class="text-xs text-white/55 leading-relaxed">What you'd see: the image displayed on the page. If the web address is wrong, you'll see the alt text instead — that's your fallback.</p>
+                <div class="p-3 rounded-xl bg-black/30 border border-white/10 text-xs text-white/65 leading-relaxed">
+                    💡 Want to use your own image? Right-click any image on the web → "Copy image address" → paste it into <code class="text-white/80">src="..."</code>. Or you can upload images to your GitHub repo later and use the filename.
+                </div>
+            </div>
+
+            <!-- a -->
+            <div class="space-y-3">
+                <h3 class="text-base font-bold text-[#ff8c37]">Links — <code class="font-normal">&lt;a&gt;</code></h3>
+                <p class="text-sm text-white/75 leading-relaxed">This makes clickable text that goes somewhere. The <code class="text-[#ff8c37]">href</code> is the web address it links to (href = "where it goes"). The text between the tags is what the person clicks on.</p>
+                <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#33d6a6] overflow-x-auto leading-relaxed"><code>&lt;a href="https://boba.hackclub.com"&gt;Click here to submit your boba site!&lt;/a&gt;
+
+&lt;!-- To open in a NEW tab (instead of leaving the current page), add target="_blank": --&gt;
+&lt;a href="https://github.com" target="_blank"&gt;My GitHub Profile&lt;/a&gt;</code></pre>
+                <p class="text-xs text-white/55 leading-relaxed">What you'd see: underlined blue (or colored) text that you can click. Super useful for linking to your GitHub or boba submission.</p>
+            </div>
+
+            <!-- div -->
+            <div class="space-y-3">
+                <h3 class="text-base font-bold text-[#ff8c37]">Boxes — <code class="font-normal">&lt;div&gt;</code></h3>
+                <p class="text-sm text-white/75 leading-relaxed">A <code class="text-[#ff8c37]">&lt;div&gt;</code> is an invisible box that you use to <strong>group things together</strong>. By itself it does nothing — it just holds stuff. The magic happens when you style it with CSS later (you can give it a background color, rounded corners, padding, etc.). You'll use divs to make "cards" on your boba page.</p>
+                <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#33d6a6] overflow-x-auto leading-relaxed"><code>&lt;div class="card"&gt;
+  &lt;h2&gt;My Boba Order&lt;/h2&gt;
+  &lt;p&gt;Brown Sugar Milk Tea, 50% sugar, extra pearls.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- The class="card" is a label you give the div so CSS can find and style it --&gt;</code></pre>
+                <p class="text-xs text-white/55 leading-relaxed">What you'd see right now: nothing special — just the heading and text. But in CSS you'll make this div look like a styled card with a background and rounded corners.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Nesting -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-5">
+            <h2 class="text-2xl font-display font-normal text-white">4. Putting Tags Inside Tags (Nesting)</h2>
+            <p class="text-sm text-white/75 leading-relaxed">
+                Tags can go inside other tags. This is called <strong>nesting</strong>. It's how you build up more complex things — like a card that contains a heading, a list, and an image all together.
+            </p>
+            <p class="text-sm text-white/75 leading-relaxed">
+                The only rule: if you open a tag inside another tag, close it <em>before</em> you close the outer tag. Think of them like parentheses — (open (open close) close).
+            </p>
+            <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#5bc0de] overflow-x-auto leading-relaxed"><code>&lt;div class="card"&gt;             &lt;!-- outer box opens --&gt;
+  &lt;img src="boba.jpg" alt="boba" /&gt;
+  &lt;h2&gt;My Boba Order&lt;/h2&gt;        &lt;!-- h2 opens AND closes inside the div --&gt;
+  &lt;ul&gt;                           &lt;!-- ul opens inside div --&gt;
+    &lt;li&gt;Taro Milk Tea&lt;/li&gt;      &lt;!-- li opens and closes inside ul --&gt;
+    &lt;li&gt;Less Ice&lt;/li&gt;
+  &lt;/ul&gt;                          &lt;!-- ul closes before div closes --&gt;
+&lt;/div&gt;                           &lt;!-- outer box closes last --&gt;</code></pre>
+            <p class="text-sm text-white/75 leading-relaxed">
+                You can indent (add spaces at the start of lines) to make nesting easier to read. It doesn't affect the page at all — it's just for you to keep track of what's inside what.
+            </p>
+        </section>
+
+        <!-- SECTION 5: Comments -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-4">
+            <h2 class="text-2xl font-display font-normal text-white">5. Leaving Notes for Yourself</h2>
+            <p class="text-sm text-white/75 leading-relaxed">
+                You can leave notes in your HTML code that the browser completely ignores. These are called <strong>comments</strong>. Use them to remind yourself what a section does, or to temporarily "turn off" a bit of code without deleting it.
+            </p>
+            <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#33d6a6] overflow-x-auto leading-relaxed"><code>&lt;!-- This is a comment. The browser ignores this line completely. --&gt;
+&lt;!-- I'm putting my boba order card here --&gt;
+&lt;div class="card"&gt;
+  &lt;h2&gt;My Order&lt;/h2&gt;
+&lt;/div&gt;</code></pre>
+        </section>
+
+        <!-- SECTION 6: Try it -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-5">
+            <h2 class="text-2xl font-display font-normal text-white">6. Put It All Together — Your First Page</h2>
+            <p class="text-sm text-white/75 leading-relaxed">Here's a complete, working HTML page. Open <a href="/docs/spaces/" class="text-[#5bc0de] hover:underline">Hack Club Spaces</a>, create a new file called <code class="text-[#ff8c37]">index.html</code>, and paste this in. Then click the preview button to see it live.</p>
+            <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#5bc0de] overflow-x-auto leading-relaxed"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;My Boba Page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+
+    &lt;!-- My intro section --&gt;
+    &lt;h1&gt;Hey, I'm [Your Name]! 👋&lt;/h1&gt;
+    &lt;p&gt;I made this page at slayerlabs. I had never coded before today.&lt;/p&gt;
+
+    &lt;!-- My boba order --&gt;
+    &lt;h2&gt;My Dream Boba Order 🧋&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Brown Sugar Milk Tea&lt;/li&gt;
+      &lt;li&gt;50% Sugar&lt;/li&gt;
+      &lt;li&gt;Less Ice&lt;/li&gt;
+      &lt;li&gt;Extra Tapioca Pearls&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;!-- A link to submit --&gt;
+    &lt;a href="https://boba.hackclub.com" target="_blank"&gt;Submit for free boba!&lt;/a&gt;
+
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p class="text-sm text-white/75 leading-relaxed">
+                Change the name, the boba order, whatever you want. It's your page — experiment! If you break something, just undo with <strong>Ctrl+Z</strong> (or Cmd+Z on Mac).
+            </p>
+        </section>
+
+        <!-- Mini-challenge -->
+        <section class="p-6 md:p-8 rounded-2xl bg-[#33d6a6]/10 border border-[#33d6a6]/25 space-y-4">
+            <h2 class="text-xl font-display font-normal text-[#33d6a6]">✅ Before You Move On</h2>
+            <p class="text-sm text-white/80 leading-relaxed">Make sure your page has all of these before going to Lesson 2:</p>
+            <ul class="space-y-2 text-sm text-white/75">
+                <li class="flex items-start gap-2"><span class="text-[#33d6a6] font-bold mt-0.5">□</span> An <code class="text-[#ff8c37]">&lt;h1&gt;</code> with your name in it</li>
+                <li class="flex items-start gap-2"><span class="text-[#33d6a6] font-bold mt-0.5">□</span> At least one <code class="text-[#ff8c37]">&lt;p&gt;</code> paragraph</li>
+                <li class="flex items-start gap-2"><span class="text-[#33d6a6] font-bold mt-0.5">□</span> A <code class="text-[#ff8c37]">&lt;ul&gt;</code> list with your boba order (at least 3 items)</li>
+                <li class="flex items-start gap-2"><span class="text-[#33d6a6] font-bold mt-0.5">□</span> At least one <code class="text-[#ff8c37]">&lt;a&gt;</code> link somewhere</li>
+                <li class="flex items-start gap-2"><span class="text-[#33d6a6] font-bold mt-0.5">□</span> At least one <code class="text-[#ff8c37]">&lt;div class="card"&gt;</code> wrapping some content</li>
+            </ul>
+            <p class="text-sm text-white/75 leading-relaxed">Don't worry about how it looks yet — it'll be plain and ugly. That's normal! CSS (Lesson 2) is what makes it pretty.</p>
+        </section>
+
+        <div class="flex items-center justify-between pt-4">
+            <a href="/docs/boba/" class="px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-white transition">&larr; Boba Hub</a>
+            <a href="/docs/boba/css/" class="px-6 py-2.5 rounded-full bg-[#ec3750] hover:bg-[#d92942] text-xs font-bold text-white transition">Next: Lesson 2 (CSS) &rarr;</a>
+        </div>
+    </article>
+
+    <footer class="py-12 border-t border-white/10 text-xs text-white/50">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+            <div class="flex items-center gap-2"><span class="text-white font-bold text-lg animate-rainbow">slayerlabs</span><span class="px-0.5 py-1 text-white/60">an indie Hack Club</span></div>
+            <div class="flex items-center gap-3"><span>made with <img src="/ios-red-heart.png" alt="love" class="w-4 h-4 inline-block mx-0.5 -mt-0.5"> by <a href="https://tanzeem.xyz" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-[#ec3750] transition">tanzeemrockz</a></span><span class="text-white/20">&bull;</span><a href="/docs/" class="hover:text-[#ec3750] transition text-white/70">docs</a></div>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/tanzeemrockz/slayerlabs" target="_blank" rel="noopener noreferrer" class="text-white/60 hover:text-white transition-all duration-200 hover:scale-110" aria-label="GitHub"><svg class="w-5 h-5" fill-rule="evenodd" clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="1.414" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor"><path d="M16 6C21.1 6 23.247 6.576 24.336 7.665C25.425 8.754 26 10.9 26 16C26 21.1 25.425 23.247 24.336 24.336C23.247 25.425 21.1 26 16 26C10.9 26 8.753 25.425 7.664 24.336C6.575 23.247 6 21.1 6 16C6 10.9 6.575 8.753 7.664 7.665C8.753 6.576 10.9 6 16 6ZM28 16C28 6 26 4 16 4C6 4 4 6 4 16C4 26 6 28 16 28C26 28 28 26 28 16Z"/><path d="M13.313 23.948C13.318 24.831 13.328 27.397 13.328 27.647H18.742C18.742 27.532 18.743 27.122 18.745 26.573C18.749 25.464 18.755 23.791 18.755 22.845C18.755 21.858 18.406 21.212 18.014 20.885C20.447 20.624 23 19.729 23 15.664C23 14.509 22.577 13.565 21.877 12.825C21.99 12.557 22.365 11.481 21.769 10.025C21.769 10.025 20.854 9.74 18.769 11.109C17.896 10.874 16.962 10.757 16.035 10.753C15.106 10.757 14.172 10.874 13.301 11.109C11.215 9.74 10.298 10.025 10.298 10.025C9.704 11.481 10.078 12.557 10.191 12.825C9.493 13.565 9.067 14.509 9.067 15.664C9.067 19.719 11.616 20.627 14.041 20.894C13.729 21.158 13.447 21.625 13.348 22.308C12.726 22.579 11.144 23.046 10.17 21.429C10.17 21.429 9.593 20.413 8.497 20.338C8.497 20.338 7.431 20.325 8.422 20.981C8.422 20.981 9.138 21.307 9.635 22.529C9.635 22.529 10.276 24.587 13.313 23.948Z"/></svg></a>
+                <a href="https://instagram.com/slayerlabs" target="_blank" rel="noopener noreferrer" class="text-white/60 hover:text-[#ec3750] transition-all duration-200 hover:scale-110" aria-label="Instagram"><svg class="w-5 h-5" fill-rule="evenodd" clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="1.414" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor"><path d="M16 6c5.1 0 7.247.575 8.336 1.664C25.425 8.753 26 10.9 26 16s-.575 7.247-1.664 8.336C23.247 25.425 21.1 26 16 26s-7.247-.575-8.336-1.664C6.575 23.247 6 21.1 6 16s.575-7.247 1.664-8.336C8.753 6.575 10.9 6 16 6zm0-2c10 0 12 2 12 12s-2 12-12 12S4 26 4 16 6 4 16 4z"/><path d="M16 9.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 1 0 0-12.324zM16 20a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.845-10.405a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Part 2: CSS from Zero &middot; Boba Drops &middot; slayerlabs</title>
+    <link rel="preload" href="/fonts/zarathustra-kerned.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="stylesheet" href="/app.css">
+    <link rel="shortcut icon" href="/slayerlabs-logo.svg" type="text/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#121217] text-white selection:bg-[#ec3750] selection:text-white">
+    <header class="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-6 py-4">
+        <div class="flex items-center gap-3">
+            <a href="https://hackclub.com" target="_blank" class="transition hover:scale-105">
+                <img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club" class="w-24 drop-shadow-md">
+            </a>
+            <a href="/" class="hover:scale-105 transition flex items-center gap-2">
+                <img src="/slayerlabs-logo.svg" alt="slayerlabs" class="w-20 md:w-24 drop-shadow-md">
+            </a>
+        </div>
+        <div class="flex items-center gap-3">
+            <a href="/docs/boba/" class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs transition">&larr; Boba Hub</a>
+            <a href="/docs/" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition">Docs</a>
+        </div>
+    </header>
+
+    <main class="relative pt-36 pb-12 px-6 max-w-4xl mx-auto text-center">
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#5bc0de]/20 rounded-full blur-3xl pointer-events-none"></div>
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold tracking-[0.2em] bg-[#5bc0de]/15 border border-[#5bc0de]/30 text-[#5bc0de] uppercase mb-4">
+            Lesson 2 of 4 &bull; ~20 min
+        </span>
+        <h1 class="text-5xl md:text-6xl font-display font-normal tracking-tight">
+            css from <span class="animate-rainbow">zero</span>
+        </h1>
+        <p class="mt-4 text-white/70 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
+            Right now your HTML page looks like a plain text document from 1995. CSS is what turns it into something that looks like an actual website — colors, fonts, spacing, rounded corners, all of it.
+        </p>
+    </main>
+
+    <article class="pb-20 px-6 max-w-4xl mx-auto space-y-8">
+
+        <!-- SECTION 1: What is CSS -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-5">
+            <h2 class="text-2xl font-display font-normal text-white">1. What Even Is CSS?</h2>
+            <p class="text-sm text-white/75 leading-relaxed">
+                CSS stands for "Cascading Style Sheets" — but honestly just think of it as the <strong>outfit</strong> for your HTML. HTML is the skeleton (the structure). CSS is the clothes (the look).
+            </p>
+            <p class="text-sm text-white/75 leading-relaxed">
+                You write CSS in a separate file called <code class="text-[#5bc0de]">style.css</code>. In that file, you pick something on your page and tell it how to look. That's the whole thing.
+            </p>
+            <div class="p-4 rounded-xl bg-[#5bc0de]/10 border border-[#5bc0de]/25 text-sm text-white/80 leading-relaxed">
+                💡 <strong>Analogy:</strong> Imagine your HTML as a store mannequin (just the shape). CSS is the clothing you put on it — the color, the style, the fit. Without CSS, every website would just be black text on a white background.
+            </div>
+        </section>
+
+        <!-- SECTION 2: Creating the file and linking it -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-5">
+            <h2 class="text-2xl font-display font-normal text-white">2. Create Your CSS File and Connect It</h2>
+            <p class="text-sm text-white/75 leading-relaxed">
+                You need two things: a <code class="text-[#5bc0de]">style.css</code> file, and a line in your HTML that tells it where to find that file.
+            </p>
+
+            <div class="space-y-2">
+                <div class="font-bold text-sm text-white/90">Step 1 — Create <code class="text-[#5bc0de]">style.css</code></div>
+                <p class="text-sm text-white/70 leading-relaxed">In Hack Club Spaces, click the "New File" button (usually a + icon) and name it exactly <code class="text-[#5bc0de]">style.css</code>. Make sure it's in the same folder as your <code class="text-[#ff8c37]">index.html</code>. That's it — leave it empty for now.</p>
+            </div>
+
+            <div class="space-y-2">
+                <div class="font-bold text-sm text-white/90">Step 2 — Link it in your HTML</div>
+                <p class="text-sm text-white/70 leading-relaxed">Open <code class="text-[#ff8c37]">index.html</code> and add this line inside your <code class="text-[#ff8c37]">&lt;head&gt;...&lt;/head&gt;</code> section:</p>
+                <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#33d6a6] overflow-x-auto leading-relaxed"><code>&lt;head&gt;
+  &lt;title&gt;My Boba Page&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css" /&gt;   &lt;!-- ADD THIS LINE --&gt;
+&lt;/head&gt;</code></pre>
+                <p class="text-sm text-white/70 leading-relaxed">That <code class="text-[#5bc0de]">&lt;link&gt;</code> tag is basically saying: "Hey browser, go find the file called <code class="text-[#5bc0de]">style.css</code> and use it to style everything on this page." Without this line, your CSS file is just sitting there doing nothing.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 3: How CSS works -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-5">
+            <h2 class="text-2xl font-display font-normal text-white">3. How a CSS Rule Works</h2>
+            <p class="text-sm text-white/75 leading-relaxed">
+                Every CSS rule has the same shape. You write: <strong>who you're styling</strong>, then inside curly braces <code class="text-[#5bc0de]">{ }</code> you write <strong>what to change</strong> and <strong>what to change it to</strong>.
+            </p>
+            <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#5bc0de] overflow-x-auto leading-relaxed"><code>h1 {
+  color: red;
+}
+
+/*
+   h1       = WHO you're styling (every &lt;h1&gt; on the page)
+   color    = WHAT to change (the text color)
+   red      = WHAT TO CHANGE IT TO
+   ;        = semicolon at the end of every line (like a period in a sentence)
+*/</code></pre>
+            <p class="text-sm text-white/75 leading-relaxed">You can stack multiple changes inside the same curly braces:</p>
+            <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#5bc0de] overflow-x-auto leading-relaxed"><code>h1 {
+  color: #ec3750;         /* the text color */
+  font-size: 48px;        /* how big the text is */
+  text-align: center;     /* left, center, or right */
+}</code></pre>
+            <p class="text-sm text-white/75 leading-relaxed">
+                The <code class="text-[#5bc0de]">/* text in here */</code> bits are comments — the browser ignores them, they're just for you to keep notes.
+            </p>
+        </section>
+
+        <!-- SECTION 4: Colors -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-5">
+            <h2 class="text-2xl font-display font-normal text-white">4. Colors</h2>
+            <p class="text-sm text-white/75 leading-relaxed">
+                You can write colors a few different ways in CSS. The most common one you'll see is a <strong>color code</strong> — a # followed by 6 letters/numbers that represent a specific color. Every color in the world has one.
+            </p>
+            <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#5bc0de] overflow-x-auto leading-relaxed"><code>/* Named colors — just type the name */
+color: red;
+color: white;
+color: black;
+color: hotpink;
+
+/* Color codes — a # followed by 6 characters (like a secret code for a color) */
+color: #ec3750;    /* this specific shade of red */
+color: #121217;    /* very dark navy/black */
+color: #33d6a6;    /* mint green */
+color: #ffffff;    /* pure white */
+color: #000000;    /* pure black */</code></pre>
+            <p class="text-sm text-white/75 leading-relaxed">
+                Where do you find color codes? Go to <a href="https://coolors.co" target="_blank" class="text-[#5bc0de] hover:underline">coolors.co</a> — it's a free color picker. Click any color and it shows you the code. Or just Google "color picker" and use Google's built-in one.
+            </p>
+            <p class="text-sm text-white/75 leading-relaxed">
+                You use <code class="text-[#5bc0de]">color:</code> for text color and <code class="text-[#5bc0de]">background-color:</code> for the background behind something:
+            </p>
+            <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#5bc0de] overflow-x-auto leading-relaxed"><code>body {
+  background-color: #121217;   /* dark background for the whole page */
+  color: #ffffff;              /* white text for everything by default */
+}</code></pre>
+        </section>
+
+        <!-- SECTION 5: Targeting with classes -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-5">
+            <h2 class="text-2xl font-display font-normal text-white">5. Targeting Specific Things with Classes</h2>
+            <p class="text-sm text-white/75 leading-relaxed">
+                What if you have two <code class="text-[#ff8c37]">&lt;p&gt;</code> tags but you only want to style one of them differently? You use a <strong>class</strong>. A class is a label you stick on an HTML element. Then in CSS, you target that label specifically.
+            </p>
+            <p class="text-sm text-white/75 leading-relaxed">
+                In HTML, you add it like this: <code class="text-[#ff8c37]">class="whatever-you-want-to-call-it"</code>
+            </p>
+            <p class="text-sm text-white/75 leading-relaxed">
+                In CSS, you target a class by putting a dot <code class="text-[#5bc0de]">.</code> in front of the name:
+            </p>
+            <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#5bc0de] overflow-x-auto leading-relaxed"><code>/* In index.html */
+&lt;div class="card"&gt;
+  &lt;p&gt;This is inside a card.&lt;/p&gt;
+&lt;/div&gt;
+
+/* In style.css — the dot means "find elements with class="card"" */
+.card {
+  background-color: #1e1e26;
+  border-radius: 16px;
+  padding: 24px;
+}</code></pre>
+            <p class="text-sm text-white/75 leading-relaxed">
+                Now every element with <code class="text-[#ff8c37]">class="card"</code> will get that styling. You can reuse the same class on multiple elements and they'll all look the same automatically.
+            </p>
+        </section>
+
+        <!-- SECTION 6: Spacing and size -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-5">
+            <h2 class="text-2xl font-display font-normal text-white">6. Spacing — Padding and Margin</h2>
+            <p class="text-sm text-white/75 leading-relaxed">
+                Every element on your page is basically a box. You have two ways to add space around things:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div class="p-4 rounded-xl bg-black/30 border border-white/10 space-y-2">
+                    <code class="text-[#ff8c37] font-bold text-sm">padding</code>
+                    <p class="text-white/65 leading-relaxed text-xs">Space <strong>inside</strong> the element, between the content and the edge of the box. Like the cushion inside a gift box.</p>
+                    <pre class="p-2 rounded bg-black/40 text-xs text-[#33d6a6]"><code>padding: 20px;         /* all 4 sides */
+padding: 10px 20px;   /* top+bottom, left+right */</code></pre>
+                </div>
+                <div class="p-4 rounded-xl bg-black/30 border border-white/10 space-y-2">
+                    <code class="text-[#ff8c37] font-bold text-sm">margin</code>
+                    <p class="text-white/65 leading-relaxed text-xs">Space <strong>outside</strong> the element, pushing other things away. Like the bubble of personal space around a person.</p>
+                    <pre class="p-2 rounded bg-black/40 text-xs text-[#33d6a6]"><code>margin: 20px;          /* all 4 sides */
+margin: 40px auto;    /* auto = center horizontally! */</code></pre>
+                </div>
+            </div>
+            <p class="text-sm text-white/75 leading-relaxed">
+                <code class="text-[#5bc0de]">margin: 0 auto;</code> is one of the most useful tricks in CSS — it perfectly centers a box on the page. You'll use it constantly.
+            </p>
+        </section>
+
+        <!-- SECTION 7: Rounded corners, borders, fonts -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-5">
+            <h2 class="text-2xl font-display font-normal text-white">7. Rounded Corners, Borders, and Fonts</h2>
+            <div class="space-y-5">
+                <div class="space-y-3">
+                    <h3 class="text-base font-bold text-[#ff8c37]">Rounded corners — <code class="font-normal">border-radius</code></h3>
+                    <p class="text-sm text-white/75 leading-relaxed">This rounds the corners of your cards, images, and buttons. The bigger the number, the rounder the corners. Use <code class="text-[#5bc0de]">50%</code> to make a perfect circle.</p>
+                    <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#5bc0de] overflow-x-auto leading-relaxed"><code>border-radius: 8px;    /* slightly rounded */
+border-radius: 16px;   /* nice card-like rounding */
+border-radius: 999px;  /* pill shape (for buttons) */
+border-radius: 50%;    /* perfect circle (for profile pics) */</code></pre>
+                </div>
+                <div class="space-y-3">
+                    <h3 class="text-base font-bold text-[#ff8c37]">Borders — <code class="font-normal">border</code></h3>
+                    <p class="text-sm text-white/75 leading-relaxed">Puts a line around the edge of an element. You set the thickness, the style (solid = plain line), and the color.</p>
+                    <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#5bc0de] overflow-x-auto leading-relaxed"><code>border: 1px solid #333344;    /* thin dark border */
+border: 2px solid #ec3750;    /* red border, 2px thick */</code></pre>
+                </div>
+                <div class="space-y-3">
+                    <h3 class="text-base font-bold text-[#ff8c37]">Fonts — <code class="font-normal">font-family</code></h3>
+                    <p class="text-sm text-white/75 leading-relaxed">This changes the font (typeface) of your text. You can use Google Fonts to load any font for free. First add a <code class="text-[#ff8c37]">&lt;link&gt;</code> in your HTML to load the font, then use it in CSS.</p>
+                    <p class="text-sm text-white/75 leading-relaxed">Go to <a href="https://fonts.google.com" target="_blank" class="text-[#5bc0de] hover:underline">fonts.google.com</a>, pick a font, click "Get font" → "Get embed code", and paste the <code class="text-[#ff8c37]">&lt;link&gt;</code> tags into your <code class="text-[#ff8c37]">&lt;head&gt;</code>. Then:</p>
+                    <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#5bc0de] overflow-x-auto leading-relaxed"><code>body {
+  font-family: "Google Sans", sans-serif;
+  /* "sans-serif" is the fallback in case Google Sans fails to load */
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 8: Putting it together -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-5">
+            <h2 class="text-2xl font-display font-normal text-white">8. Your First Real <code class="text-[#5bc0de]">style.css</code></h2>
+            <p class="text-sm text-white/75 leading-relaxed">Here's a complete <code class="text-[#5bc0de]">style.css</code> that styles the HTML page from Lesson 1. Paste this into your <code class="text-[#5bc0de]">style.css</code> file and watch the page transform.</p>
+            <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#5bc0de] overflow-x-auto leading-relaxed"><code>/* Make the whole page dark with white text */
+body {
+  background-color: #121217;
+  color: #ffffff;
+  font-family: "Google Sans", sans-serif;  /* use Google Sans font */
+  text-align: center;                       /* center everything by default */
+  max-width: 600px;                         /* don't let content get too wide */
+  margin: 40px auto;                        /* 40px top/bottom, centered left/right */
+  padding: 0 20px;                          /* a bit of breathing room on the sides */
+}
+
+/* Style the main heading */
+h1 {
+  font-size: 36px;
+  color: #ec3750;         /* red color */
+}
+
+/* Style section headings */
+h2 {
+  font-size: 22px;
+  color: #33d6a6;         /* mint green */
+}
+
+/* Make each card look like a card */
+.card {
+  background-color: #1e1e26;      /* slightly lighter than the page bg */
+  border: 1px solid #333344;      /* thin dark border */
+  border-radius: 16px;            /* rounded corners */
+  padding: 24px;                  /* space inside the card */
+  margin-bottom: 20px;            /* gap between cards */
+  text-align: left;               /* text inside cards is left-aligned */
+}
+
+/* Style the list items */
+li {
+  color: #33d6a6;         /* mint green list items */
+  padding: 6px 0;         /* a little space between each item */
+  list-style: none;       /* remove the default bullet points */
+}
+
+/* Style links */
+a {
+  color: #5bc0de;
+  text-decoration: none;  /* remove the underline */
+}
+
+/* Make links underline when you hover over them */
+a:hover {
+  text-decoration: underline;
+}</code></pre>
+        </section>
+
+        <!-- SECTION 9: Width and images -->
+        <section class="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 space-y-5">
+            <h2 class="text-2xl font-display font-normal text-white">9. Sizing Images</h2>
+            <p class="text-sm text-white/75 leading-relaxed">
+                By default, images show at their full original size — which might be way too big. You can control this with <code class="text-[#5bc0de]">width</code> and <code class="text-[#5bc0de]">height</code>.
+            </p>
+            <pre class="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-[#5bc0de] overflow-x-auto leading-relaxed"><code>/* In HTML, give the image a class: */
+&lt;img class="avatar" src="your-image.jpg" alt="me" /&gt;
+
+/* In CSS, style that class: */
+.avatar {
+  width: 120px;           /* 120 pixels wide */
+  border-radius: 50%;     /* make it circular */
+  border: 3px solid #ec3750;   /* red ring around it */
+}</code></pre>
+            <p class="text-sm text-white/75 leading-relaxed">
+                You can use <code class="text-[#5bc0de]">px</code> for exact pixel sizes, or <code class="text-[#5bc0de]">%</code> for a percentage of the container (<code class="text-[#5bc0de]">width: 100%</code> means "as wide as the box it's inside").
+            </p>
+        </section>
+
+        <!-- Before you move on -->
+        <section class="p-6 md:p-8 rounded-2xl bg-[#5bc0de]/10 border border-[#5bc0de]/25 space-y-4">
+            <h2 class="text-xl font-display font-normal text-[#5bc0de]">✅ Before You Move On</h2>
+            <p class="text-sm text-white/80 leading-relaxed">Make sure you've done all of these in your <code class="text-[#5bc0de]">style.css</code>:</p>
+            <ul class="space-y-2 text-sm text-white/75">
+                <li class="flex items-start gap-2"><span class="text-[#5bc0de] font-bold mt-0.5">□</span> <code class="text-[#ff8c37]">body</code> has a dark background color and white text</li>
+                <li class="flex items-start gap-2"><span class="text-[#5bc0de] font-bold mt-0.5">□</span> <code class="text-[#ff8c37]">.card</code> has a background color, border, border-radius, and padding</li>
+                <li class="flex items-start gap-2"><span class="text-[#5bc0de] font-bold mt-0.5">□</span> Your headings (<code class="text-[#ff8c37]">h1</code>, <code class="text-[#ff8c37]">h2</code>) have a custom color</li>
+                <li class="flex items-start gap-2"><span class="text-[#5bc0de] font-bold mt-0.5">□</span> You've customized at least one color to something you picked yourself</li>
+            </ul>
+            <p class="text-sm text-white/70 leading-relaxed">Save both files and check the preview. Looking more like a real website? Nice. Lesson 3 is where we build the full boba page from scratch together.</p>
+        </section>
+
+        <div class="flex items-center justify-between pt-4">
+            <a href="/docs/boba/html/" class="px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-white transition">&larr; Lesson 1 (HTML)</a>
+            <a href="/docs/boba/build/" class="px-6 py-2.5 rounded-full bg-[#ec3750] hover:bg-[#d92942] text-xs font-bold text-white transition">Next: Lesson 3 (Build) &rarr;</a>
+        </div>
+    </article>
+
+    <footer class="py-12 border-t border-white/10 text-xs text-white/50">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+            <div class="flex items-center gap-2"><span class="text-white font-bold text-lg animate-rainbow">slayerlabs</span><span class="px-0.5 py-1 text-white/60">an indie Hack Club</span></div>
+            <div class="flex items-center gap-3"><span>made with <img src="/ios-red-heart.png" alt="love" class="w-4 h-4 inline-block mx-0.5 -mt-0.5"> by <a href="https://tanzeem.xyz" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-[#ec3750] transition">tanzeemrockz</a></span><span class="text-white/20">&bull;</span><a href="/docs/" class="hover:text-[#ec3750] transition text-white/70">docs</a></div>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/tanzeemrockz/slayerlabs" target="_blank" rel="noopener noreferrer" class="text-white/60 hover:text-white transition-all duration-200 hover:scale-110" aria-label="GitHub"><svg class="w-5 h-5" fill-rule="evenodd" clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="1.414" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor"><path d="M16 6C21.1 6 23.247 6.576 24.336 7.665C25.425 8.754 26 10.9 26 16C26 21.1 25.425 23.247 24.336 24.336C23.247 25.425 21.1 26 16 26C10.9 26 8.753 25.425 7.664 24.336C6.575 23.247 6 21.1 6 16C6 10.9 6.575 8.753 7.664 7.665C8.753 6.576 10.9 6 16 6ZM28 16C28 6 26 4 16 4C6 4 4 6 4 16C4 26 6 28 16 28C26 28 28 26 28 16Z"/><path d="M13.313 23.948C13.318 24.831 13.328 27.397 13.328 27.647H18.742C18.742 27.532 18.743 27.122 18.745 26.573C18.749 25.464 18.755 23.791 18.755 22.845C18.755 21.858 18.406 21.212 18.014 20.885C20.447 20.624 23 19.729 23 15.664C23 14.509 22.577 13.565 21.877 12.825C21.99 12.557 22.365 11.481 21.769 10.025C21.769 10.025 20.854 9.74 18.769 11.109C17.896 10.874 16.962 10.757 16.035 10.753C15.106 10.757 14.172 10.874 13.301 11.109C11.215 9.74 10.298 10.025 10.298 10.025C9.704 11.481 10.078 12.557 10.191 12.825C9.493 13.565 9.067 14.509 9.067 15.664C9.067 19.719 11.616 20.627 14.041 20.894C13.729 21.158 13.447 21.625 13.348 22.308C12.726 22.579 11.144 23.046 10.17 21.429C10.17 21.429 9.593 20.413 8.497 20.338C8.497 20.338 7.431 20.325 8.422 20.981C8.422 20.981 9.138 21.307 9.635 22.529C9.635 22.529 10.276 24.587 13.313 23.948Z"/></svg></a>
+                <a href="https://instagram.com/slayerlabs" target="_blank" rel="noopener noreferrer" class="text-white/60 hover:text-[#ec3750] transition-all duration-200 hover:scale-110" aria-label="Instagram"><svg class="w-5 h-5" fill-rule="evenodd" clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="1.414" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor"><path d="M16 6c5.1 0 7.247.575 8.336 1.664C25.425 8.753 26 10.9 26 16s-.575 7.247-1.664 8.336C23.247 25.425 21.1 26 16 26s-7.247-.575-8.336-1.664C6.575 23.247 6 21.1 6 16s.575-7.247 1.664-8.336C8.753 6.575 10.9 6 16 6zm0-2c10 0 12 2 12 12s-2 12-12 12S4 26 4 16 6 4 16 4z"/><path d="M16 9.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 1 0 0-12.324zM16 20a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.845-10.405a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
