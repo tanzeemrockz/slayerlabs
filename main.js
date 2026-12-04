@@ -8,7 +8,7 @@ console.log(`%c
 
 %c> Hey kiddo! Poking around the code?
 > You seem like the perfect fit. Join us! @
-> https://clubs.hackclub.com/auth/member?join=R8G47D
+> https://clubs.hackclub.com/auth/member?join=9SKZX4
 `, "color: #ec3750; font-weight: bold; font-family: monospace;", "color: #33d6a6; font-family: monospace; font-size: 12px;");
 
 const COLOR_THEMES = {
