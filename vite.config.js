@@ -27,6 +27,9 @@ export default defineConfig({
         parents: 'docs/parents/index.html',
         parentFaq: 'docs/parent-faq/index.html',
         permissionSlip: 'docs/permission-slip/index.html',
+        consentSlip: 'docs/consent-slip/index.html',
+        privacy: 'docs/privacy/index.html',
+        rewards: 'docs/rewards/index.html',
         feedback: 'docs/feedback/index.html'
       },
     },

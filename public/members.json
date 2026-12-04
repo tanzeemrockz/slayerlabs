@@ -1,0 +1,82 @@
+[
+  {
+    "number": "01",
+    "handle": "@tanzeemrockz",
+    "role": "Founding Member",
+    "skills": "Frontend, Tailwind, Python, grinding at 2:30 am to fix a bug (made this one at 2 am too lol)",
+    "stats": [
+      { "label": "commits", "value": "250+" },
+      { "label": "hours", "value": "100+" }
+    ],
+    "color": "red",
+    "avatar": "https://github.com/tanzeemrockz.png"
+  },
+  {
+    "number": "02",
+    "handle": "@Zayalan",
+    "role": "Founding Member",
+    "skills": "Hardware, software, and coding at 12:30 am just for the vibes",
+    "stats": [
+      { "label": "commits", "value": "400+" },
+      { "label": "hours", "value": "150+" }
+    ],
+    "color": "yellow",
+    "avatar": "https://github.com/sasukeop108.png",
+    "extraClass": "google"
+  },
+  {
+    "number": "03",
+    "handle": "@shamrockz",
+    "role": "The Novice",
+    "skills": "Big ideas, gaming (hardcore), and infinite ∞ free time",
+    "stats": [
+      { "label": "commits", "value": "-12" },
+      { "label": "vibes", "value": "670%" }
+    ],
+    "color": "mint"
+  },
+  {
+    "number": "04",
+    "handle": "@Shahzadowais67",
+    "role": "The Rookie",
+    "skills": "Gaming (ofc), random ideas, unreal dreams, and an unmatched vibe.",
+    "stats": [
+      { "label": "commits", "value": "-67" },
+      { "label": "vibes", "value": "900%" }
+    ],
+    "color": "orange"
+  },
+  {
+    "number": "05",
+    "handle": "Hidaya",
+    "role": "Member",
+    "skills": "Starting fresh — zero prior coding experience, ready to build!",
+    "stats": [
+      { "label": "status", "value": "joined" },
+      { "label": "track", "value": "beginner" }
+    ],
+    "color": "red"
+  },
+  {
+    "number": "06",
+    "handle": "Arzaaq",
+    "role": "Member",
+    "skills": "Starting fresh — zero prior coding experience, ready to ship!",
+    "stats": [
+      { "label": "status", "value": "joined" },
+      { "label": "track", "value": "beginner" }
+    ],
+    "color": "mint"
+  },
+  {
+    "number": "07",
+    "handle": "Abdur Raqeeb",
+    "role": "Member",
+    "skills": "Scratch, ready to level up into HTML, CSS, and real web projects.",
+    "stats": [
+      { "label": "status", "value": "joined" },
+      { "label": "prior", "value": "Scratch" }
+    ],
+    "color": "yellow"
+  }
+]
