@@ -38,10 +38,13 @@
         <p class="mt-5 text-white/70 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
             Real websites and projects built by slayerlabs members. Sign in on the dashboard to ship yours here!
         </p>
-        <div class="mt-7 flex flex-wrap justify-center gap-2" id="workshop-filters">
-            <button data-filter="All" class="px-4 py-1.5 rounded-full bg-white text-black text-xs font-bold transition cursor-pointer">All</button>
-            <button data-filter="Boba Drops" class="px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs transition cursor-pointer">Boba Drops</button>
-            <button data-filter="Other" class="px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs transition cursor-pointer">Other</button>
+        <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <input id="search-input" type="search" placeholder="Search projects or authors..." class="w-full sm:w-64 px-4 py-2 rounded-full bg-white/5 border border-white/15 text-xs text-white focus:outline-none focus:border-[#33d6a6]">
+            <div class="flex flex-wrap justify-center gap-2" id="workshop-filters">
+                <button data-filter="All" class="px-4 py-1.5 rounded-full bg-white text-black text-xs font-bold transition cursor-pointer">All</button>
+                <button data-filter="Boba Drops" class="px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs transition cursor-pointer">Boba Drops</button>
+                <button data-filter="Other" class="px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs transition cursor-pointer">Other</button>
+            </div>
         </div>
     </main>
 
@@ -68,6 +71,7 @@
         const grid = document.getElementById('projects-grid');
         let allProjects = [];
         let activeFilter = 'All';
+        let searchQuery = '';
 
         function esc(str) {
             const d = document.createElement('div');
@@ -76,15 +80,18 @@
         }
 
         function renderProjects() {
-            const filtered = activeFilter === 'All'
-                ? allProjects
-                : allProjects.filter((p) => p.workshop === activeFilter);
+            const q = searchQuery.toLowerCase();
+            const filtered = allProjects.filter((p) => {
+                const matchFilter = activeFilter === 'All' || p.workshop === activeFilter;
+                const matchSearch = !q || p.title.toLowerCase().includes(q) || p.author.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
+                return matchFilter && matchSearch;
+            });
 
             if (filtered.length === 0) {
                 grid.innerHTML = `
                     <div class="col-span-full p-12 rounded-2xl bg-white/5 border border-white/10 text-center space-y-3">
-                        <p class="text-white/70 text-sm">No projects shipped here yet.</p>
-                        <a href="/dashboard/" class="inline-block px-5 py-2 rounded-full bg-[#ec3750] hover:bg-[#d92942] text-white text-xs font-bold transition">Submit the first project &rarr;</a>
+                        <p class="text-white/70 text-sm">No matching projects yet.</p>
+                        <a href="/dashboard/" class="inline-block px-5 py-2 rounded-full bg-[#ec3750] hover:bg-[#d92942] text-white text-xs font-bold transition">Submit a project &rarr;</a>
                     </div>
                 `;
                 return;
@@ -93,9 +100,17 @@
             grid.innerHTML = filtered.map((p) => `
                 <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-[#33d6a6]/50 transition flex flex-col justify-between">
                     <div>
-                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#33d6a6]/15 text-[#33d6a6] mb-3">${esc(p.workshop)}</span>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#33d6a6]/15 text-[#33d6a6]">${esc(p.workshop)}</span>
+                            <button data-like="${p.id}" class="px-2.5 py-0.5 rounded-full text-xs transition cursor-pointer ${p.liked ? 'bg-[#ec3750] text-white font-bold' : 'bg-white/10 hover:bg-white/20 text-white/70'}">
+                                &hearts; ${p.likes || 0}
+                            </button>
+                        </div>
                         <h2 class="text-xl font-bold text-white">${esc(p.title)}</h2>
-                        <p class="text-xs text-white/50 mt-1">by ${esc(p.author)}</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            ${p.avatar ? `<img src="${esc(p.avatar)}" alt="${esc(p.author)}" class="w-5 h-5 rounded-full object-cover">` : ''}
+                            <span class="text-xs text-white/55">by ${esc(p.author)}</span>
+                        </div>
                         <p class="text-xs text-white/70 mt-3 leading-relaxed">${esc(p.description)}</p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-3 text-xs">
@@ -105,6 +120,33 @@
                 </div>
             `).join('');
         }
+
+        grid.addEventListener('click', async (e) => {
+            const btn = e.target.closest('button[data-like]');
+            if (!btn) return;
+            const res = await fetch(`${API_URL}/api/projects/${btn.dataset.like}/like`, {
+                method: 'POST',
+                credentials: 'include',
+            });
+            if (res.status === 401) {
+                window.location.href = '/dashboard/';
+                return;
+            }
+            if (res.ok) {
+                const data = await res.json();
+                const proj = allProjects.find((p) => String(p.id) === btn.dataset.like);
+                if (proj) {
+                    proj.likes = data.likes;
+                    proj.liked = data.liked;
+                    renderProjects();
+                }
+            }
+        });
+
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderProjects();
+        });
 
         document.getElementById('workshop-filters').addEventListener('click', (e) => {
             const btn = e.target.closest('button[data-filter]');
@@ -119,8 +161,17 @@
         });
 
         try {
-            const res = await fetch(`${API_URL}/api/projects`);
-            allProjects = await res.json();
+            const [wRes, pRes] = await Promise.all([
+                fetch(`${API_URL}/api/workshops`),
+                fetch(`${API_URL}/api/projects`, { credentials: 'include' }),
+            ]);
+            const workshops = await wRes.json();
+            if (Array.isArray(workshops) && workshops.length > 0) {
+                document.getElementById('workshop-filters').innerHTML =
+                    `<button data-filter="All" class="px-4 py-1.5 rounded-full bg-white text-black text-xs font-bold transition cursor-pointer">All</button>` +
+                    workshops.map((w) => `<button data-filter="${esc(w.name)}" class="px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs transition cursor-pointer">${esc(w.name)}</button>`).join('');
+            }
+            allProjects = await pRes.json();
         } catch {
             allProjects = [];
         }
