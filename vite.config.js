@@ -13,6 +13,8 @@ export default defineConfig({
         brand: 'brand/index.html',
         posters: 'posters/index.html',
         coc: 'coc/index.html',
+        projects: 'projects/index.html',
+        dashboard: 'dashboard/index.html',
         docs: 'docs/index.html',
         handbook: 'docs/handbook/index.html',
         faq: 'docs/faq/index.html',
