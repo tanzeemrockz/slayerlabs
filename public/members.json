@@ -78,5 +78,16 @@
       { "label": "prior", "value": "Scratch" }
     ],
     "color": "yellow"
+  },
+  {
+    "number": "08",
+    "handle": "Aarvi",
+    "role": "Member",
+    "skills": "Ready to build, learn, and ship projects at slayerlabs!",
+    "stats": [
+      { "label": "status", "value": "joined" },
+      { "label": "vibes", "value": "100%" }
+    ],
+    "color": "orange"
   }
 ]
