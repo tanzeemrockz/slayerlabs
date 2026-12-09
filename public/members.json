@@ -70,7 +70,7 @@
   },
   {
     "number": "07",
-    "handle": "Abdur Raqeeb",
+    "handle": "@the_Dark_Knight",
     "role": "Member",
     "skills": "Scratch, ready to level up into HTML, CSS, and real web projects.",
     "stats": [
@@ -89,5 +89,16 @@
       { "label": "vibes", "value": "100%" }
     ],
     "color": "orange"
+  },
+  {
+    "number": "09",
+    "handle": "Afeeka",
+    "role": "Member",
+    "skills": "Starting fresh — zero prior coding experience, ready to build!",
+    "stats": [
+      { "label": "status", "value": "joined" },
+      { "label": "track", "value": "beginner" }
+    ],
+    "color": "mint"
   }
 ]

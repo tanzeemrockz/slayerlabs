@@ -38,8 +38,15 @@ async function loadMembers() {
   const grid = document.getElementById('members-grid');
   if (!grid) return;
 
-  const res = await fetch('/members.json');
-  const members = await res.json();
+  let members = [];
+  try {
+    const res = await fetch('https://api.tanzeem.xyz/api/members');
+    if (!res.ok) throw new Error();
+    members = await res.json();
+  } catch {
+    const res = await fetch('/members.json');
+    members = await res.json();
+  }
 
   const countEl = document.getElementById('members-count');
   if (countEl) countEl.textContent = members.length;
@@ -71,7 +78,7 @@ async function loadMembers() {
           Skills: ${member.skills}
         </p>
         <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-white/40">
-          ${member.stats.map((s) => `<span>${s.label}: ${s.value}</span>`).join('')}
+          ${(member.stats || []).map((s) => `<span>${s.label}: ${s.value}</span>`).join('')}
         </div>
       </div>
     `;
