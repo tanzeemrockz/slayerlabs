@@ -47,17 +47,6 @@
     "color": "orange"
   },
   {
-    "number": "05",
-    "handle": "Hidaya",
-    "role": "Member",
-    "skills": "Starting fresh — zero prior coding experience, ready to build!",
-    "stats": [
-      { "label": "status", "value": "joined" },
-      { "label": "track", "value": "beginner" }
-    ],
-    "color": "red"
-  },
-  {
     "number": "06",
     "handle": "Arzaaq",
     "role": "Member",
