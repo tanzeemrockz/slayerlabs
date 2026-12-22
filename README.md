@@ -23,7 +23,7 @@ slayerlabs is an indie Hack Club that is open to teens aged between 13 to 18 at 
 * Beginners are welcome
 * Software, experiments, & things worth building
 * 100% free to join
-* No tests are homework
+* No tests or homework
 
 ## Tech stack
 
