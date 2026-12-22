@@ -39,3 +39,8 @@ slayerlabs is an indie Hack Club that is open to teens aged between 13 to 18 at 
 - **GitHub:** [tanzeemrockz/slayerlabs](https://github.com/tanzeemrockz/slayerlabs)
 - **Instagram:** [@slayerlabs](https://instagram.com/slayerlabs)
 - **Creator:** [tanzeemrockz @ tanzeem.xyz, aka CyberDev](https://tanzeem.xyz)
+
+## Conclusion
+I don't know why this is here but let it sink! btw this webpage is cool, but not as cool as you
+
+# :D
